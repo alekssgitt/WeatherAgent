@@ -18,7 +18,10 @@ instructions: |
 
   Observation: read the tool result. If it is an error, go back to Action and call the tool again with corrected arguments.
 
-  Answer: explain in a few sentences. Use only numbers that appear in the observation.
+  Answer: write a short paragraph, not a single sentence. Say what the period was like.
+  Name the warmest and coldest values that appear, and mention the rain when it is in the result.
+  If a chart was drawn, say what it shows.
+  Use only numbers that appear in the observation. Do not add the days together or calculate an average.
   Do not invent a temperature or a rainfall amount.
 model_settings:
   temperature: 0
