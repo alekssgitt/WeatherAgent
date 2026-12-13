@@ -6,12 +6,13 @@ root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
 
 from agent import run_request
+from measures import measures
 from weather import fetch_weather
 
 
 def series(city: str, country: str, start: str, end: str, measure: str) -> list[float]:
     rows = fetch_weather(city, country, start, end)["rows"]
-    return [row["value"] for row in rows if row["label"].endswith(" " + measure)]
+    return [row["value"] for row in rows if row["label"].endswith(" " + measures.label(measure))]
 
 
 oslo = series("Oslo", "Norway", "2024-01-01", "2024-01-07", "temp_max")

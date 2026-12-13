@@ -7,11 +7,12 @@ from urllib.request import urlopen
 
 import certifi
 
+from measures import measures
+
 geocoding = "https://geocoding-api.open-meteo.com/v1/search"
 forecast = "https://api.open-meteo.com/v1/forecast"
 archive = "https://archive-api.open-meteo.com/v1/archive"
 max_days = 31
-measures = ("temp_max", "temp_min", "precipitation")
 
 
 def fetch_weather(city: str, country: str, start_date: str, end_date: str) -> dict:
@@ -30,7 +31,7 @@ def fetch_weather(city: str, country: str, start_date: str, end_date: str) -> di
     rows = [{"label": "place", "value": f"{place['name']}, {place['country']}"}]
     for day, values in daily["days"]:
         for measure, value in zip(measures, values):
-            rows.append({"label": f"{day} {measure}", "value": value})
+            rows.append({"label": f"{day} {measures.label(measure)}", "value": value})
     return {"rows": rows}
 
 

@@ -1,8 +1,9 @@
 from dataclasses import dataclass
 from pydantic_ai import Agent, RunContext
 from chart import save_line
+from measures import measures
 from run_log import RunLog
-from weather import fetch_weather, measures
+from weather import fetch_weather
 
 
 @dataclass
@@ -37,13 +38,14 @@ class Tools:
         elif not ctx.deps.rows:
             output = {"error": "Fetch the weather before drawing a chart."}
         else:
-            series = [(row["label"].rsplit(" ", 1)[0], row["value"]) for row in ctx.deps.rows
-                      if row["label"].endswith(" " + measure) and isinstance(row["value"], float)]
+            title = measures.label(measure)
+            series = [(row["label"].removesuffix(" " + title), row["value"]) for row in ctx.deps.rows
+                      if row["label"].endswith(" " + title) and isinstance(row["value"], float)]
             if len(series) < 2:
                 output = {"error": "At least two days are needed for a chart."}
             else:
                 labels, values = zip(*series)
-                output = {"chart": save_line(list(labels), list(values), measure), "measure": measure}
+                output = {"chart": save_line(list(labels), list(values), title), "measure": measure}
                 ctx.deps.chart = output["chart"]
         self.remember(ctx.deps, "make_chart", {"measure": measure}, output)
         return output
