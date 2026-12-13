@@ -103,7 +103,7 @@ def check(case: dict, answer) -> list[str]:
 
 def main():
     passed = 0
-    report = ["# Evaluation\n", "Ten fixed questions. The expected numbers come from the Open-Meteo archive.\n"]
+    report = ["# Evaluation\n"]
     for number, case in enumerate(cases, start=1):
         answer = asyncio.run(run_request(case["question"]))
         problems = check(case, answer)
